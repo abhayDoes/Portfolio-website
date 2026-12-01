@@ -22,6 +22,7 @@ export const SKILL_CHIPS = [
   "FFmpeg",
   "AWS",
   "Expo",
+  "EAS",
   "Vite",
   "Git / GitHub",
 ];

@@ -15,7 +15,7 @@ export const MY_PROJECTS: Project[] = [
     ],
     href: "",
     logo: "",
-    image: "",
+    image: "/projects/saakh.png",
     accent: "from-aqua/40 to-royal/10",
     tags: [
       { id: 1, name: "Python", path: "/assets/logos/javascript.svg" },
@@ -59,7 +59,7 @@ export const MY_PROJECTS: Project[] = [
     ],
     href: "",
     logo: "",
-    image: "",
+    image: "/projects/ai-video-editor.png",
     accent: "from-fuchsia/40 to-royal/10",
     tags: [
       { id: 1, name: "FFmpeg", path: "/assets/logos/javascript.svg" },

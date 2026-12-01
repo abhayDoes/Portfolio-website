@@ -27,7 +27,7 @@ export const AboutBio: FC = () => {
       <p className="text-base leading-relaxed text-neutral-300 md:text-lg">
         I&apos;m a second-year{" "}
         <span className="font-semibold text-white">B.Tech AI/ML student</span>{" "}
-        at Medhavi Skills University and a full-stack developer with hands-on
+        at Polaris School of Technology and a full-stack developer with hands-on
         experience building and shipping real products—from an AI-powered
         financial health platform to a habit-tracking mobile app.
       </p>

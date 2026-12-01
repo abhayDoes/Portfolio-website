@@ -30,6 +30,7 @@ export interface Experience {
   job: string;
   date: string;
   contents: string[];
+  image?: string;
 }
 
 export interface Review {

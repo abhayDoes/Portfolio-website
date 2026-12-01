@@ -33,7 +33,7 @@ export const SERVICES: Service[] = [
     bullets: [
       "React.js & React Native",
       "TypeScript, JavaScript, HTML & CSS",
-      "Expo toolkit & Android APK builds",
+      "Expo & EAS Android APK builds",
       "State Management & UI Architecture",
     ],
     techs: [
@@ -44,6 +44,7 @@ export const SERVICES: Service[] = [
       { name: "HTML5", icon: "html" },
       { name: "CSS3", icon: "css" },
       { name: "Expo", icon: "expo" },
+      { name: "EAS", icon: "eas" },
     ],
   },
   {

@@ -3,7 +3,7 @@ import { type Experience } from "@/types/portfolio-types";
 export const EXPERIENCES: Experience[] = [
   {
     title: "B.Tech in AI/ML",
-    job: "Medhavi Skills University · Bengaluru",
+    job: "Polaris School of Technology · Bengaluru",
     date: "2025 - 2029",
     contents: [
       "Pursuing a B.Tech in Artificial Intelligence & Machine Learning.",
@@ -25,6 +25,7 @@ export const EXPERIENCES: Experience[] = [
     title: "National Hackathon Winner",
     job: "Trident & YuvaNova Hackathons",
     date: "2025 - 2026",
+    image: "/assets/hackathon-trident.jpg",
     contents: [
       "Winner at Trident National Hackathons and YuvaNova National Hackathon.",
       "Built and shipped end-to-end AI and full-stack prototypes under competitive deadlines.",

@@ -123,6 +123,13 @@ export const TechLogo: FC<TechLogoProps> = ({ icon, className = "h-5 w-5" }) => 
           <path d="M12 4L3.5 19h3.2L12 9.2 17.3 19h3.2L12 4z" fill="#FFFFFF" />
         </svg>
       );
+    case "eas":
+      return (
+        <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>
+          <rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="#4630EB" fillOpacity="0.25" stroke="#818CF8" strokeWidth="1.5" />
+          <path d="M12 5.5L5.5 17.5h2.6L12 10.2l3.9 7.3h2.6L12 5.5z" fill="#A5B4FC" />
+        </svg>
+      );
     case "fastapi":
       return (
         <svg viewBox="0 0 24 24" className={className} fill="none" aria-hidden>

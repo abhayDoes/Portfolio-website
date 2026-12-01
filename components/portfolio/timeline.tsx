@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FC } from "react";
+import Image from "next/image";
 import { useScroll, useTransform, motion, useInView } from "motion/react";
 import { type Experience, type TimelineProps } from "@/types/portfolio-types";
 
@@ -57,6 +58,25 @@ const TimelineItem: FC<{ item: Experience; index: number }> = ({
             </motion.p>
           ))}
         </div>
+
+        {item.image && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: index * 0.05 + 0.4 }}
+            className="mt-6 overflow-hidden rounded-2xl border border-white/10 bg-midnight/60 shadow-xl"
+          >
+            <div className="relative aspect-[16/10] w-full max-w-xl">
+              <Image
+                src={item.image}
+                alt={`${item.title} — ${item.job}`}
+                fill
+                sizes="(min-width: 768px) 36rem, 100vw"
+                className="object-cover"
+              />
+            </div>
+          </motion.div>
+        )}
       </div>
     </motion.div>
   );

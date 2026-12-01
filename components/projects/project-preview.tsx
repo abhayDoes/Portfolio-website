@@ -65,26 +65,42 @@ export const ProjectPreview: FC<ProjectPreviewProps> = ({
               sizes="(min-width: 1024px) 58vw, 100vw"
               className="pointer-events-none select-none object-cover object-top"
             />
+          ) : showPreview && project.href ? (
+            <iframe
+              src={project.href}
+              title={project.title}
+              loading="lazy"
+              sandbox="allow-scripts allow-same-origin"
+              referrerPolicy="no-referrer"
+              className="pointer-events-none absolute inset-0 select-none bg-transparent"
+              style={{
+                width: "180%",
+                height: "180%",
+                transform: "scale(0.555)",
+                transformOrigin: "top left",
+                border: 0,
+                colorScheme: "normal",
+              }}
+            />
           ) : (
-            showPreview &&
-            project.href && (
-              <iframe
-                src={project.href}
-                title={project.title}
-                loading="lazy"
-                sandbox="allow-scripts allow-same-origin"
-                referrerPolicy="no-referrer"
-                className="pointer-events-none absolute inset-0 select-none bg-transparent"
-                style={{
-                  width: "180%",
-                  height: "180%",
-                  transform: "scale(0.555)",
-                  transformOrigin: "top left",
-                  border: 0,
-                  colorScheme: "normal",
-                }}
-              />
-            )
+            <div className="relative z-10 flex h-full w-full flex-col justify-center px-8 py-16 md:px-12">
+              <div className="rounded-2xl border border-white/10 bg-black/30 p-5 backdrop-blur-md md:p-7">
+                <p className="text-[10px] uppercase tracking-[0.35em] text-mint">
+                  Key Highlights
+                </p>
+                <ul className="mt-4 space-y-2.5">
+                  {project.subDescription.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-xs leading-relaxed text-neutral-200 md:text-sm"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-gradient-to-r from-royal to-mint" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           )}
 
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(255,255,255,0.06),transparent_45%)]" />
