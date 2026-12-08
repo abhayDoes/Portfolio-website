@@ -51,16 +51,48 @@ export const useContactForm = () => {
       setIsLoading(true);
 
       try {
-        const response = await fetch("/api/contact", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData),
-        });
-        const data = (await response.json().catch(() => ({}))) as {
-          error?: string;
-        };
+        const web3formsKey =
+          process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
 
-        if (!response.ok) throw new Error(data.error || "Submission failed.");
+        if (web3formsKey) {
+          const response = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              access_key: web3formsKey,
+              name: formData.name.trim(),
+              email: formData.email.trim(),
+              subject: formData.budget
+                ? `Portfolio Contact (${formData.budget}) from ${formData.name.trim()}`
+                : `Portfolio Contact from ${formData.name.trim()}`,
+              topic: formData.budget || "General",
+              message: formData.message.trim(),
+              from_name: "Abhay Anand Portfolio",
+            }),
+          });
+          const data = (await response.json().catch(() => ({}))) as {
+            success?: boolean;
+            message?: string;
+          };
+
+          if (!response.ok || !data.success) {
+            throw new Error(data.message || "Submission failed.");
+          }
+        } else {
+          const response = await fetch("/api/contact", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(formData),
+          });
+          const data = (await response.json().catch(() => ({}))) as {
+            error?: string;
+          };
+
+          if (!response.ok) throw new Error(data.error || "Submission failed.");
+        }
 
         setFormData(INITIAL_FORM_STATE);
         showAlert("success", CONTACT_SUCCESS_MESSAGE);
