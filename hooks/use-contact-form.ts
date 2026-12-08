@@ -52,7 +52,7 @@ export const useContactForm = () => {
 
       try {
         const web3formsKey =
-          process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
+          process.env.NEXT_PUBLIC_WEB3_KEY?.trim();
 
         if (web3formsKey) {
           const response = await fetch("https://api.web3forms.com/submit", {
