@@ -6,6 +6,12 @@ import { CONTACT_EMAIL } from "@/constants/portfolio-constants";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+export async function GET() {
+  return NextResponse.json({
+    accessKey: process.env.WEB3FORMS_ACCESS_KEY?.trim() || null,
+  });
+}
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface Body {

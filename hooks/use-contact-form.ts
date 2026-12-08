@@ -51,8 +51,11 @@ export const useContactForm = () => {
       setIsLoading(true);
 
       try {
-        const web3formsKey =
-          process.env.NEXT_PUBLIC_WEB3_KEY?.trim();
+        const configRes = await fetch("/api/contact", { cache: "no-store" });
+        const config = (await configRes.json().catch(() => ({}))) as {
+          accessKey?: string | null;
+        };
+        const web3formsKey = config.accessKey?.trim();
 
         if (web3formsKey) {
           const response = await fetch("https://api.web3forms.com/submit", {
